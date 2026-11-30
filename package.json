@@ -1,0 +1,16 @@
+{
+  "name": "wdd330-final-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint js/**/*.mjs",
+    "format": "prettier --write \"./**/*.{html,css,js,mjs,json}\""
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.2.5"
+  }
+}
