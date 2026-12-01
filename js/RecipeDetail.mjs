@@ -5,6 +5,7 @@ const MAX_INGREDIENTS = 20;
 function buildIngredientList(meal) {
     const ingredients = [];
 
+    // ingredients arrive as 20 numbered pairs, most of them empty
     for (let index = 1; index <= MAX_INGREDIENTS; index += 1) {
         const name = meal[`strIngredient${index}`];
         const measure = meal[`strMeasure${index}`];
@@ -27,6 +28,7 @@ function splitInstructions(instructions) {
         return [];
     }
 
+    // the method is one string with inconsistent line breaks
     return instructions
         .split(/\r?\n+/)
         .map((line) => line.trim())

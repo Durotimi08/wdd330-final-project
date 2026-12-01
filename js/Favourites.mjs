@@ -6,6 +6,7 @@ export default class Favourites {
     }
 
     read() {
+        // localStorage can throw in private browsing, so never let it break page load
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
 
@@ -15,6 +16,7 @@ export default class Favourites {
 
             const parsed = JSON.parse(raw);
 
+            // guard against a hand-edited or corrupted value
             return Array.isArray(parsed) ? parsed : [];
         } catch (error) {
             return [];

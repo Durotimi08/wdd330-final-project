@@ -1,3 +1,4 @@
+// escape API text before it goes into innerHTML
 function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
         .replaceAll('&', '&amp;')

@@ -43,6 +43,7 @@ function validateSearchTerm(term) {
         return { valid: false, message: `Please use at least ${MIN_SEARCH_LENGTH} characters.` };
     }
 
+    // block symbols that would only ever return no results
     if (!/^[a-zA-Z0-9 '-]+$/.test(trimmed)) {
         return { valid: false, message: 'Please use letters, numbers, spaces, apostrophes or hyphens only.' };
     }
@@ -89,6 +90,7 @@ async function showFavourites() {
     try {
         const meals = [];
 
+        // only ids are stored, so each saved recipe is fetched again
         for (const item of favourites.items) {
             const meal = await recipeData.getById(item.id);
 
@@ -153,6 +155,7 @@ searchInput.addEventListener('input', () => {
 });
 
 resultsList.addEventListener('click', (event) => {
+    // one listener on the list, because cards are replaced on every search
     const openButton = event.target.closest('.recipe-card__open');
 
     if (openButton) {

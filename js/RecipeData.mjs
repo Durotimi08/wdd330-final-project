@@ -1,6 +1,7 @@
 const MEAL_BASE = 'https://www.themealdb.com/api/json/v1/1';
 const WIKI_BASE = 'https://en.wikipedia.org/api/rest_v1/page/summary';
 
+// throw on a bad status so callers can catch it instead of parsing an error page
 async function convertToJson(response) {
     if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
@@ -14,6 +15,7 @@ export default class RecipeData {
         const url = `${MEAL_BASE}/search.php?s=${encodeURIComponent(term)}`;
         const data = await convertToJson(await fetch(url));
 
+        // TheMealDB sends null, not [], when nothing matches
         return data.meals === null ? [] : data.meals;
     }
 
@@ -29,6 +31,7 @@ export default class RecipeData {
             return null;
         }
 
+        // meals report areas like "India", so "India cuisine" 404s and we try "Cuisine of India"
         const candidates = [`${area} cuisine`, `Cuisine of ${area}`];
 
         for (const candidate of candidates) {
