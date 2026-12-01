@@ -18,10 +18,11 @@ Both are keyless and send CORS headers.
 
     index.html
     css/style.css
-    js/main.mjs
-    js/mealService.mjs
-    js/renderMeals.mjs
-    js/favourites.mjs
+    js/main.mjs            event wiring, search validation, page state
+    js/RecipeData.mjs      fetch wrapper for both APIs
+    js/RecipeList.mjs      renders the results grid
+    js/RecipeDetail.mjs    renders a recipe, parses ingredients
+    js/Favourites.mjs      localStorage wrapper
     images/
 
 ## Commands
@@ -41,6 +42,6 @@ or use the VS Code Live Server extension.
 ## Links
 
 - Working application:
-- GitHub source:
-- Trello board:
+- GitHub source: https://github.com/Durotimi08/wdd330-final-project
+- Trello board: https://trello.com/b/h20tk2uO/wdd-330-final-project
 - Video walkthrough:
